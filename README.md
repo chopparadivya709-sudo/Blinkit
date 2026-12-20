@@ -142,6 +142,48 @@ Highest qualifying hour: 7 (86.21%).
 | Evening | 1961 | 73.94 |
 | Late night | 567 | 77.25 |
 
+Cluster and day-part analysis — All 32 cells
+Cluster	Day part	Orders	Compliance %	Mean delivery	Std. dev.
+Andheri-Bandra West	Afternoon	205	81.95	9.12	1.68
+Andheri-Bandra West	Evening	294	9.18	13.04	1.83
+Andheri-Bandra West	Late night	87	79.31	9.14	1.72
+Andheri-Bandra West	Morning	166	78.92	9.00	1.77
+Electronic City-Bannerghatta	Afternoon	125	76.00	9.34	1.63
+Electronic City-Bannerghatta	Evening	181	81.77	9.10	1.58
+Electronic City-Bannerghatta	Late night	54	79.63	9.24	1.43
+Electronic City-Bannerghatta	Morning	79	82.28	9.22	1.65
+Indiranagar-CBD	Afternoon	177	90.96	8.55	1.62
+Indiranagar-CBD	Evening	271	89.67	8.45	1.66
+Indiranagar-CBD	Late night	82	84.15	8.61	1.77
+Indiranagar-CBD	Morning	156	92.31	8.29	1.54
+Koramangala-HSR	Afternoon	214	59.81	9.99	2.58
+Koramangala-HSR	Evening	293	83.62	8.78	1.73
+Koramangala-HSR	Late night	94	85.11	8.94	1.43
+Koramangala-HSR	Morning	172	88.37	8.79	1.53
+Navi Mumbai	Afternoon	158	80.38	9.17	1.61
+Navi Mumbai	Evening	238	82.77	8.96	1.60
+Navi Mumbai	Late night	71	85.92	8.72	1.65
+Navi Mumbai	Morning	122	84.43	9.07	1.50
+South Mumbai	Afternoon	174	94.83	8.10	1.60
+South Mumbai	Evening	260	91.92	8.26	1.59
+South Mumbai	Late night	56	91.07	8.45	1.55
+South Mumbai	Morning	125	88.80	8.46	1.71
+Thane-Mulund	Afternoon	111	82.88	8.98	1.67
+Thane-Mulund	Evening	177	85.31	8.90	1.61
+Thane-Mulund	Late night	49	10.20	12.08	1.64
+Thane-Mulund	Morning	110	80.00	9.11	1.60
+Whitefield-Marathahalli	Afternoon	174	79.31	9.22	1.63
+Whitefield-Marathahalli	Evening	247	80.97	9.26	1.57
+Whitefield-Marathahalli	Late night	74	81.08	9.09	1.47
+Whitefield-Marathahalli	Morning	151	23.84	11.90	2.22
+Qualifying cells (100 or more orders): 23
+
+Three lowest-compliance qualifying cells:
+1. Andheri-Bandra West — Evening: 294 orders, 9.18% compliance, 267 late orders.
+2. Whitefield-Marathahalli — Morning: 151 orders, 23.84% compliance, 115 late orders.
+3. Koramangala-HSR — Afternoon: 214 orders, 59.81% compliance, 86 late orders.
+Lowest-compliance excluded cell: Thane-Mulund — Late night, 49 orders, 10.20% compliance.
+
 ### Three bottleneck patterns
 
 | Rank | Cluster | Day part | Orders | Compliance % | Late orders |
