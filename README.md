@@ -184,6 +184,39 @@ Three lowest-compliance qualifying cells:
 3. Koramangala-HSR — Afternoon: 214 orders, 59.81% compliance, 86 late orders.
 Lowest-compliance excluded cell: Thane-Mulund — Late night, 49 orders, 10.20% compliance.
 
+Bottleneck stage and category analysis
+Overall averages: Picking = 3.86 minutes; riding = 5.40 minutes.
+Pattern	Mean pick	Pick excess	Mean ride	Ride excess	Slow stage
+Andheri-Bandra West — Evening	7.59	3.73	5.45	0.05	Picking
+Whitefield-Marathahalli — Morning	3.58	-0.28	8.32	2.92	Riding
+Koramangala-HSR — Afternoon	4.83	0.97	5.16	-0.25	Picking
+Category breakdown — Andheri-Bandra West, Evening
+Category	Orders	Compliance %	Gap vs category
+Fresh Produce	71	9.86	-0.68
+Home and Cleaning	36	13.89	-4.71
+Staples and Grains	44	9.09	0.09
+Dairy and Eggs	46	6.52	2.66
+Personal Care	36	11.11	-1.93
+Snacks and Beverages	61	6.56	2.63
+Category-driven: No.
+
+Category breakdown — Whitefield-Marathahalli, Morning
+Category	Orders	Compliance %	Gap vs category
+Fresh Produce	37	29.73	-5.89
+Dairy and Eggs	34	20.59	3.25
+Snacks and Beverages	34	20.59	3.25
+Category-driven: No.
+
+Category breakdown — Koramangala-HSR, Afternoon
+Category	Orders	Compliance %	Gap vs category
+Personal Care	20	95.00	-35.19
+Home and Cleaning	25	76.00	-16.19
+Snacks and Beverages	42	88.10	-28.28
+Fresh Produce	71	8.45	51.36
+Dairy and Eggs	32	90.62	-30.81
+Staples and Grains	24	75.00	-15.19
+Category-driven: Yes. Fresh Produce mean picking time = 7.52 minutes; other orders = 3.49 minutes.
+
 ### Three bottleneck patterns
 
 | Rank | Cluster | Day part | Orders | Compliance % | Late orders |
