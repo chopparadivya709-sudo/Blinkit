@@ -262,6 +262,21 @@ Outside the three patterns:
 - Bengaluru compliance fell from 89.05% to 77.97%.
 - Mumbai compliance fell from 87.70% to 77.51%.
 
+
+Weekly performance — Early vs late weeks
+City	Period	Orders	Compliance %
+Bengaluru	Weeks 1–2	562	84.88
+Bengaluru	Weeks 7–8	698	72.64
+Bengaluru outside patterns	Weeks 1–2	475	89.05
+Bengaluru outside patterns	Weeks 7–8	590	77.97
+Mumbai	Weeks 1–2	574	80.84
+Mumbai	Weeks 7–8	639	66.67
+Mumbai outside patterns	Weeks 1–2	512	87.70
+Mumbai outside patterns	Weeks 7–8	547	77.51
+Compliance falls:
+- Bengaluru: All orders fell by 12.24 percentage points. Outside the three patterns, compliance fell by 11.09 points. Only 1.15 points disappear.
+- Mumbai: All orders fell by 14.17 percentage points. Outside the three patterns, compliance fell by 10.18 points. 3.99 points disappear.
+  
 ## Part C
 
 ### C1 — City results
