@@ -340,8 +340,15 @@ SQL and Python results matched for all eight clusters.
 
 ### C5 — Bottleneck patterns
 
-The three results are shown in the Part B reconciliation table. The query uses two CTEs, HAVING and RANK.
+### C5 — Bottleneck patterns
 
+| Rank | Cluster | Day part | Orders | Compliance % |
+|---:|---|---|---:|---:|
+| 1 | Andheri-Bandra West | Evening | 294 | 9.2 |
+| 2 | Whitefield-Marathahalli | Morning | 151 | 23.8 |
+| 3 | Koramangala-HSR | Afternoon | 214 | 59.8 |
+
+The query uses two CTEs. The first calculates cluster and day-part compliance and filters cells using HAVING COUNT(*) >= 100. The second ranks qualifying cells using RANK() OVER (ORDER BY compliance ascending).
 ### C6 — Worst cluster in each city
 
 | City | Cluster | Orders | Compliance % |
@@ -386,6 +393,7 @@ The three results are shown in the Part B reconciliation table. The query uses t
 | Koramangala-HSR | Afternoon | 86 | 28377 |
 
 Total late orders: 1155.
+**C9b — Total late orders across the entire orders table:** 1,155.
 
 ### C10 — Index analysis
 
@@ -411,7 +419,9 @@ Index interpretation:
 
 ## D1 — Diagnosis
 
-### Pattern table
+## D1 — Diagnosis
+
+### 1. Bottleneck pattern table
 
 | Rank | Cluster | City | Day part | Orders | Compliance % | Late orders | Share of all late orders % | Slow stage | Category-driven |
 |---:|---|---|---|---:|---:|---:|---:|---|---|
@@ -419,30 +429,32 @@ Index interpretation:
 | 2 | Whitefield-Marathahalli | Bengaluru | Morning | 151 | 23.84 | 115 | 9.96 | Riding | No |
 | 3 | Koramangala-HSR | Bengaluru | Afternoon | 214 | 59.81 | 86 | 7.45 | Picking | Yes |
 
-### H1 — One stage is the main bottleneck
+### 2. Hypothesis tests
 
-- Hypothesis: Each bottleneck pattern has one dominant slow stage.
-- Test: Compare picking and riding time excess against overall means.
-- Numbers: Picking excesses are 3.73 and 0.97 minutes in the first and third patterns; riding excess is 2.92 minutes in the second pattern.
-- Verdict: Confirmed. Each pattern has exactly one dominant stage.
+**H1 — Each bottleneck has one dominant slow stage**
 
-### H2 — Fresh Produce is slower in every cluster
+- **Hypothesis:** Each of the three bottleneck patterns has either picking or riding as its dominant slow stage.
+- **Test:** Compare each pattern's mean picking and riding time against the corresponding all-order averages.
+- **Numbers:** Andheri evening: picking excess 3.73 minutes, riding excess 0.05. Whitefield morning: picking excess -0.28, riding excess 2.92. Koramangala afternoon: picking excess 0.97, riding excess -0.25.
+- **Verdict:** Confirmed. Each pattern has exactly one stage with an excess of at least 0.5 minutes.
 
-- Hypothesis: Fresh Produce has lower compliance than other categories outside Koramangala-HSR Afternoon.
-- Test: Compare Fresh Produce and all other categories outside that pattern.
-- Numbers: Fresh Produce 1087 orders at 77.4%; other categories 3646 orders at 77.4%.
-- Verdict: Rejected. The compliance difference is 0.0 percentage points.
+**H2 — Fresh Produce is slower in every cluster**
 
-### H3 — Three patterns explain the weekly decline
+- **Hypothesis:** Fresh Produce has lower compliance than all other categories outside Koramangala-HSR Afternoon.
+- **Test:** Compare Fresh Produce orders against all other category orders outside Koramangala-HSR Afternoon.
+- **Numbers:** Fresh Produce: 1,087 orders, 77.4% compliance. Other categories: 3,646 orders, 77.4% compliance. Difference: 0.0 percentage points.
+- **Verdict:** Rejected. Fresh Produce does not have lower overall compliance in this comparison.
 
-- Hypothesis: The three bottleneck patterns explain the decline between weeks 1-2 and weeks 7-8 in both cities.
-- Test: Compare early and late compliance outside the three patterns.
-- Numbers: Bengaluru outside-pattern decline is 11.09 percentage points; Mumbai decline is 10.18 percentage points.
-- Verdict: Rejected. The decline remains substantial outside the three patterns.
+**H3 — The three bottleneck patterns explain the weekly compliance decline**
 
-### Diagnosis summary
+- **Hypothesis:** Removing the three bottleneck patterns will largely eliminate the decline from weeks 1–2 to weeks 7–8.
+- **Test:** Compare early and late compliance for all orders and for orders outside the three patterns in both cities.
+- **Numbers:** Bengaluru fell 12.24 percentage points overall and 11.09 points outside the patterns. Mumbai fell 14.17 points overall and approximately 10.18 points outside the patterns.
+- **Verdict:** Rejected. A substantial decline remains outside the three patterns in both cities.
 
-The three bottleneck patterns contain 659 orders, or 13.32% of all orders, and account for 468 late orders, or 40.52% of all late orders. Andheri-Bandra West Evening has the lowest compliance at 9.18%, driven mainly by picking delays. Whitefield-Marathahalli Morning has 23.84% compliance, driven by riding delays. Koramangala-HSR Afternoon has 59.81% compliance, with picking delays and a strong Fresh Produce category effect. The weekly decline remains even after excluding these patterns, so wider operational issues also need attention.
+### 3. Diagnosis summary
+
+The three bottleneck patterns contain 659 orders, representing 13.32% of all 4,947 orders, and account for 468 late orders, or 40.52% of all 1,155 late orders. Andheri-Bandra West Evening is the most severe problem, with 9.18% compliance and picking as its slow stage. Whitefield-Marathahalli Morning has 23.84% compliance and a riding bottleneck. Koramangala-HSR Afternoon has 59.81% compliance, a picking bottleneck and a strong Fresh Produce issue: its 71 Fresh Produce orders have only 8.45% compliance. The three patterns are important, but the weekly decline outside them shows that broader operational issues also need attention.
 
 ## D2 — Dashboard specification
 
