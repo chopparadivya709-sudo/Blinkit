@@ -310,8 +310,8 @@ Compliance falls:
 | 23 | 91 | 71.4 | 9.30 |
 
 SQL and Python results matched. Among hours with at least 100 orders, hour 18 had the lowest compliance (72.9%) and hour 7 had the highest (86.2%).
-:::
-:::writing{variant="standard" id="62842"}
+
+
 ### C3 — Cluster results
 
 | Cluster | City | Orders | Compliance % | Average delivery |
@@ -326,7 +326,7 @@ SQL and Python results matched. Among hours with at least 100 orders, hour 18 ha
 | South Mumbai | Mumbai | 615 | 92.0 | 8.27 |
 
 SQL and Python results matched for all eight clusters.
-:::
+
 ### C4 — Category results
 
 | Category | Orders | Compliance % | Average delivery |
@@ -338,7 +338,7 @@ SQL and Python results matched for all eight clusters.
 | Snacks and Beverages | 1012 | 78.3 | 9.11 |
 | Personal Care | 523 | 80.7 | 9.10 |
 
-### C5 — Bottleneck patterns
+
 
 ### C5 — Bottleneck patterns
 
@@ -416,8 +416,6 @@ Index interpretation:
 1. WHERE store_id = 5 can use the index.
 2. WHERE store_id = 5 AND order_hour = 19 can use both columns.
 3. WHERE order_hour = 19 alone generally cannot use the composite index efficiently because order_hour is not the leftmost column.
-
-## D1 — Diagnosis
 
 ## D1 — Diagnosis
 
